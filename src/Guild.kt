@@ -9,7 +9,7 @@ fun main(){
     print("введите уровнь сложности")
     val difficulty = readln()
 
-    quest.title = titlee
+    quest.title = title
     quest.duration = duration
     quest.reward = reward
     quest.difficuly = difficulty
