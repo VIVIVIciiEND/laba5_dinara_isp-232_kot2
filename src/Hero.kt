@@ -1,3 +1,5 @@
+import kotlin.system.exitProcess
+
 class Hero {
     var name: String ="неизвестный"
     var gender: String = "не указан"
@@ -6,6 +8,9 @@ class Hero {
     var mp: Int =50
     var level: Int = 20
     var element: String = "вода"
+    fun sayHello(){
+        println("я - $name , мой путь только начинается")
+    }
     fun sayStats(){
         println("привет")
     }
@@ -52,6 +57,34 @@ class Hero {
         if(hp==0){
             println("герой умер")
         }
+    }
+    fun attack(enemy: Enemy, damage:Int){
+        println("$name атакует врага ${enemy.name}")
+        enemy.takeDamage(damage)
+    }
+    fun castSpellOn ( enemy: Enemy , spellName: String , damage: Int ){
+        println("$name использует заклинание $spellName против ${enemy.name}")
+        if(element== enemy.element){
+            println("стихии совпадают ! урон снижен")
+            val reducedDamage = damage/2
+            enemy.takeDamage(amount = reducedDamage)
+        }else {
+            enemy.takeDamage(amount = damage)
+        }
+        mp-=10
+        if(mp<0)mp=0
+        println("Осталось маны $mp")
+    }
+    fun duel(opponent: Hero){
+        println("дуэль между $name и ${opponent.name} начинается")
+        println("$name атакует первым")
+        opponent.takeDamage(15)
+        println("${opponent.name} отвечает")
+        this.takeDamage(15)
+        println("дуэль завершена")
+        println("состояние героев")
+        this.showState()
+        opponent.showState()
     }
 
 
